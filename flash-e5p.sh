@@ -29,7 +29,8 @@ esac
 
 as_owner() { runuser -u "$OWNER" -- "$@"; }
 VERSION=$(as_owner git -C "$KLIPPER" describe --always --tags --long --dirty)
-WORK=$(mktemp -d /var/tmp/flash-e5p.XXXXXX)  # not /tmp: often a small tmpfs; chown "$OWNER" "$WORK"
+# Build on disk, not in /tmp (often a small tmpfs; two Klipper copies do not fit on a Pi 3).
+WORK=$(mktemp -d /var/tmp/flash-e5p.XXXXXX); chown "$OWNER" "$WORK"
 trap 'rm -rf "$WORK"' EXIT
 echo "Klipper $VERSION ($KLIPPER), building in $WORK"
 
