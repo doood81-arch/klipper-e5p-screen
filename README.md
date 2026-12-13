@@ -11,6 +11,7 @@ in its own repo instead, and Klipper stays on a clean `master`:
 | `klippy/extras/t5uid1/` (host module) | `~/klipper/klippy/extras/t5uid1` | symlink, listed in `.git/info/exclude` so the Klipper tree stays clean |
 | `src/avr/t5uid1/`, `src/generic/t5uid1/` (mainboard serial driver) | only in a temporary build copy | `flash-e5p.sh` |
 | `config/firmware-screen.config` | ATmega2560 build config (screen on UART2) | `flash-e5p.sh` |
+| `config/adxl-rp2040.config` | BTT ADXL345 V2.0 USB accelerometer (RP2040, GENERIC_03H/CLKDIV 4, USB) | `flash-e5p.sh`, when the board is plugged in |
 
 Based on the T5UID1 work by Desuuuu (GPLv3), carried over from
 [klipper-v0.13.0-t5uid1-E5P](https://github.com/doood81-arch/klipper-v0.13.0-t5uid1-E5P).
@@ -44,7 +45,10 @@ want both MCUs on the new version, reflash:
 ```sh
 sudo ~/klipper-e5p-screen/flash-e5p.sh            # build + flash mainboard and Linux host MCU
 sudo ~/klipper-e5p-screen/flash-e5p.sh --build-only
-sudo ~/klipper-e5p-screen/flash-e5p.sh --avr-only # or --host-only
+sudo ~/klipper-e5p-screen/flash-e5p.sh --avr-only # or --host-only, --adxl-only
+
+# brand-new ADXL board: hold BOOT while plugging it in, then
+sudo ADXL_DEV=2e8a:0003 ~/klipper-e5p-screen/flash-e5p.sh --adxl-only
 ```
 
 The script refuses to run while printing, builds in a temp copy (the checkout is never modified), stops
