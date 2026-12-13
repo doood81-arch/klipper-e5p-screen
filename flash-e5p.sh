@@ -41,6 +41,7 @@ VERSION=$(as_owner git -C "$KLIPPER" describe --always --tags --long --dirty)
 # Build on disk, not in /tmp (often a small tmpfs; two Klipper copies do not fit on a Pi 3).
 WORK=$(mktemp -d /var/tmp/flash-e5p.XXXXXX); chown "$OWNER" "$WORK"
 trap 'rm -rf "$WORK"' EXIT
+cd "$WORK"   # make runs as the Klipper user, who may not be able to enter the caller's cwd (e.g. /root)
 echo "Klipper $VERSION ($KLIPPER), building in $WORK"
 
 # Copy the checkout without .git/out, and stamp the version so the MCU reports the same version as the host.
