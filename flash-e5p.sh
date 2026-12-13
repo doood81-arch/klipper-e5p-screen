@@ -29,13 +29,13 @@ esac
 
 as_owner() { runuser -u "$OWNER" -- "$@"; }
 VERSION=$(as_owner git -C "$KLIPPER" describe --always --tags --long --dirty)
-WORK=$(mktemp -d /tmp/flash-e5p.XXXXXX); chown "$OWNER" "$WORK"
+WORK=$(mktemp -d /var/tmp/flash-e5p.XXXXXX)  # not /tmp: often a small tmpfs; chown "$OWNER" "$WORK"
 trap 'rm -rf "$WORK"' EXIT
 echo "Klipper $VERSION ($KLIPPER), building in $WORK"
 
 # Copy the checkout without .git/out, and stamp the version so the MCU reports the same version as the host.
 copy_tree() {
-    as_owner rsync -a --exclude=.git --exclude=out --exclude=.config --exclude=klippy/extras/t5uid1 "$KLIPPER/" "$1/"
+    as_owner rsync -a --exclude=.git --exclude=out --exclude=.config --exclude=docs --exclude=test --exclude=klippy/extras/t5uid1 "$KLIPPER/" "$1/"
     echo "$VERSION" | as_owner tee "$1/klippy/.version" >/dev/null
 }
 
